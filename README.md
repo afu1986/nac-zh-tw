@@ -1,54 +1,106 @@
-# NAC 車機台灣繁體中文
+# NAC 主機台灣繁體中文
 
-這份 NAC 車機繁體中文語系檔由我親自核對。**所有中文譯文都採用台灣慣用的說法，沒有美式中文，也沒有中國用語。**
+**適用品牌**　Peugeot / Citroën / DS / OPEL
 
-例如，車機會提醒你「請打方向燈」、「請補充雨刷水」或「請踩下煞車踏板」。在設定選單裡，也會看到「調整螢幕亮度」和「搜尋藍牙裝置」。
+限搭載 **NAC 原廠主機** 的車款。安裝前請先確認主機型號與韌體版本。
 
-## 下載與適用範圍
+## 前言
+
+幾年前，為了讓 NAC 主機也能顯示繁體中文，我研究過如何重新封裝韌體，也試了許多其他方法。可惜都沒成功，一度覺得真的沒希望了。
+
+這裡要特別感謝 **Vlud**！多虧他的 [open-my-nac](https://github.com/ludwig-v/open-my-nac) 專案，我才能透過 ESP32 取得 NAC 主機的 root 權限，終於打開了這扇大門！
+
+Vlud 對我們法系車社群的貢獻非常大，請大家一定要跟他說聲謝謝！
+
+這份 NAC 繁體中文語系檔改了好幾版，現在應該可以正式送給台灣的車友們使用囉！
+
+**所有譯文都採用台灣慣用的說法，沒有美式中文，也沒有中國用語。**
 
 **[下載 OVIP_zh-ZH.qm](https://github.com/afu1986/nac-zh-tw/raw/refs/heads/main/OVIP_zh-ZH.qm)**（835 KiB）
 
-請保留原檔名 `OVIP_zh-ZH.qm`，車機會依照這個檔名辨識「繁體中文」。
+[安裝前先看](#安裝前先看) · [安裝與還原](#安裝與還原) · [相關專案](#相關專案) · [客製化](#客製化) · [歡迎追蹤](#歡迎追蹤)
 
-- **翻譯範圍**僅涵蓋 NAC 車機的原廠介面。TomTom 導航、CarPlay、Android Auto 和儀表板的文字不會變動。
-- **有實機安裝紀錄的韌體版本**為 `44.07.33.32`、`44.07.05.22` 和 `44.06.44.22`。其他版本尚無實機安裝紀錄。
+## 安裝前先看
 
-下載後可核對檔案的 SHA-256 值。
+翻譯範圍限於 **NAC 原廠主機介面**。TomTom 導航、Apple CarPlay、Android Auto 和儀表板的文字會維持原樣。
+
+目前有實機安裝紀錄的 NAC 韌體版本如下。
+
+`44.07.33.32`　`44.07.05.22`　`44.06.44.22`
+
+其他版本尚無實機安裝紀錄。以上紀錄也未涵蓋四個品牌的所有車款。
+
+### 前導步驟
+
+1. **準備車輛**　請先停妥車輛，並確保操作期間供電穩定。
+2. **確認連線**　若尚未設定 SSH，請先參考 [ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac)。確認電腦能透過 SSH 連上主機後，再繼續安裝。
+3. **核對檔案**　請保留原檔名 `OVIP_zh-ZH.qm` 並核對 SHA-256。主機會依照這個檔名辨識「繁體中文」。
+
+<details>
+<summary>如何確認下載的語系檔完整？</summary>
+
+在語系檔所在的資料夾開啟終端機，依照電腦的作業系統執行下列指令。
+
+| 作業系統 | 核對 SHA-256 的指令 |
+| --- | --- |
+| macOS | `shasum -a 256 OVIP_zh-ZH.qm` |
+| Windows PowerShell | `Get-FileHash .\OVIP_zh-ZH.qm -Algorithm SHA256` |
+| Linux | `sha256sum OVIP_zh-ZH.qm` |
+
+請比對以下 SHA-256 值，英文字母不分大小寫。若結果不符，請重新下載，先不要寫入主機。
 
 ```text
 5a917844bddd977d1b9d9e5afcc239cb655e3e091b6ca0882eb4499e64b71f73
 ```
 
-## 前導步驟
-
-操作前請先停妥車輛，確認供電穩定。若尚未設定車機的 SSH 連線，請先參考 [ludwig-v/open-my-nac](https://github.com/ludwig-v/open-my-nac) 的說明。確認電腦能透過 SSH 連上車機後，即可進行安裝。
+</details>
 
 ## 安裝與還原
 
 請先閱讀[完整的安裝與還原步驟](./AGENTS.md)。說明中的寫入指令只在電腦上模擬過，請逐步執行並核對結果。
 
-將語系檔放到車機上的下列位置。
+> [!IMPORTANT]
+> 請勿覆蓋原廠簡體中文檔 `zh-ZH.qm`，也不要更動同一資料夾中的其他檔案。
+
+### 先備份，再安裝
+
+請先檢查主機上是否已有這個檔案。
 
 ```text
 /media/datastore/ui/HMILanguages/OVIP_zh-ZH.qm
 ```
 
-> [!IMPORTANT]
-> 如果車機上已有同名檔案，請先備份到電腦並核對 SHA-256。若原本沒有，請記下來，還原時會用到。請勿覆蓋原廠簡體中文檔 `zh-ZH.qm`，也不要更動同一資料夾中的其他檔案。
+| 安裝前的準備 | 日後的還原方式 |
+| --- | --- |
+| **已有同名檔案**<br>先備份到電腦，確認備份與原檔的 SHA-256 相同。 | 寫回原本的備份檔。 |
+| **沒有同名檔案**<br>記下「原本沒有」，略過備份。 | 只移除這次新增的 `OVIP_zh-ZH.qm`。 |
 
-安裝完成後，重新啟動車機並核對檔案，再到語言設定選擇「繁體中文」。如果畫面一直停在載入中，請再正常重開一次車機。
+### 切換成繁體中文
+
+1. 寫入完成後，核對檔案的 SHA-256，並確認分割區已恢復唯讀。
+2. 重新啟動主機，再次核對檔案和分割區狀態。
+3. 到語言設定選擇 **「繁體中文」**。若畫面停在載入中，請再正常重開一次主機。
+
+**需要還原時**，請先將主機切換到其他語言，再依照上表和[還原步驟](./AGENTS.md#還原)操作，完成後重新啟動主機。
 
 ## 相關專案
 
-| 專案 | 功能 |
-| --- | --- |
-| [afu1986/NAC-Carplay-AndroidAuto-fullscreen](https://github.com/afu1986/NAC-Carplay-AndroidAuto-fullscreen) | 讓 Apple CarPlay 和 Android Auto 在 NAC Wave 4 WHD 車機上全螢幕顯示 |
-| [smeukinou/AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4) | 改善 NAC Wave 4 的停車攝影機畫質、CarPlay 語音音量和收音機介面 |
-| [Omelnyk55/nac_unchained](https://github.com/Omelnyk55/nac_unchained) | 提供多種可單獨安裝的功能，例如在儀表板上顯示手機導航地圖 |
+**[afu1986/NAC-Carplay-AndroidAuto-fullscreen](https://github.com/afu1986/NAC-Carplay-AndroidAuto-fullscreen)**<br>
+讓 Apple CarPlay 和 Android Auto 在 NAC Wave 4 WHD 主機上全螢幕顯示。
+
+**[smeukinou/AugmentedNacWave4](https://github.com/smeukinou/AugmentedNacWave4)**<br>
+改善 NAC Wave 4 的停車攝影機畫質、CarPlay 語音音量和收音機介面。
+
+**[Omelnyk55/nac_unchained](https://github.com/Omelnyk55/nac_unchained)**<br>
+提供多種可單獨安裝的功能，例如在儀表板上顯示手機導航地圖。
+
+## 客製化
+
+如果你想要俏皮的「晶晶體」，或是[特別的客製化功能](https://www.threads.com/share/EURhwpBzh)，**請自己想辦法找到我！** 😉
 
 ## 歡迎追蹤
 
-歡迎加入 Facebook 社團，分享你的用車經驗。
+歡迎加入 Facebook 社團，和車友分享你的用車經驗。
 
 - [打造自己喜愛的法系愛車](https://www.facebook.com/groups/psacockpit/)
 - [DS Club Taiwan](https://www.facebook.com/groups/DSclubTW/)
@@ -56,3 +108,7 @@
 - [法系車技術資源分享站 PSA PEUGEOT CITROEN](https://www.facebook.com/groups/799984850098684/)
 
 也可以在 [Threads](https://www.threads.com/@ds.taiwan) 和 [Instagram](https://www.instagram.com/ds.taiwan/) 追蹤 **@ds.taiwan**。
+
+---
+
+歡迎大家幫幫身邊有需要的人，或是樂捐給自己認同的公益團體。**不要給我錢啦！** 😄
