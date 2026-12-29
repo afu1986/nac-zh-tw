@@ -1,0 +1,4 @@
+.DS_Store
+*.qm
+!OVIP_zh-ZH.qm
+OVIP_zh-ZH.new
